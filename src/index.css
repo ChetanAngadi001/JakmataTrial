@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #202633;
+  background: #F7F5EC;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+body { margin: 0; min-width: 320px; }
+::selection { background: #3155E7; color: white; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.display-font { font-family: 'Space Grotesk', sans-serif; }
+.pattern-bg {
+  background-image: radial-gradient(rgba(49,85,231,.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.road-divider {
+  background: #202633;
+  background-image: linear-gradient(to right, transparent 0 22px, rgba(255,255,255,.92) 22px 42px, transparent 42px 64px);
+  background-size: 64px 100%;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #3155E7;
+}
+.marquee-track { animation: marquee 26s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.float-slow { animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(-1deg); } }
+
+/* Lenis Smooth Scroll Required CSS */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.04%22/%3E%3C/svg%3E');
+  mix-blend-mode: overlay;
+}
